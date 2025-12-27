@@ -1,0 +1,110 @@
+<!DOCTYPE html><html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TEAMLK – Sensibilidade Free Fire</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: Arial, Helvetica, sans-serif; }
+    body { background: linear-gradient(135deg,#0f2027,#203a43,#2c5364); color:#fff; min-height:100vh; }
+    header { padding:40px 20px; text-align:center; }
+    header h1 { font-size:3rem; color:#00ffcc; }
+    header p { margin-top:10px; opacity:0.9; }.container { max-width:1100px; margin:auto; padding:20px; }
+
+.card { background:#111; border-radius:15px; padding:25px; margin-bottom:30px; box-shadow:0 0 20px rgba(0,255,204,0.2); }
+
+.card h2 { color:#00ffcc; margin-bottom:15px; }
+
+.btn { display:inline-block; padding:15px 25px; background:#00ffcc; color:#000; font-weight:bold; border-radius:10px; text-decoration:none; cursor:pointer; transition:0.3s; }
+.btn:hover { background:#00ccaa; }
+
+.qr { text-align:center; }
+.qr img { max-width:200px; margin:20px 0; border-radius:10px; }
+
+.hidden { display:none; }
+
+.sens-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:15px; }
+.sens { background:#1c1c1c; padding:15px; border-radius:10px; border:1px solid #00ffcc44; }
+footer { text-align:center; padding:20px; opacity:0.7; }
+
+input { padding:12px; width:100%; border-radius:8px; border:none; margin:10px 0; }
+
+  </style>
+</head>
+<body><header>
+  <h1>TEAMLK</h1>
+  <p>Sensibilidades Profissionais para Free Fire (Android & iOS)</p>
+</header><div class="container">  <!-- COMPRA -->  <div class="card" id="compra">
+    <h2>Comprar Acesso</h2>
+    <p>Após o pagamento, você receberá sua <b>Key de acesso</b> para entrar na área de membros.</p>
+    <br />
+    <button class="btn" onclick="mostrarPagamento()">Comprar via WhatsApp</button>
+  </div>  <!-- PAGAMENTO -->  <div class="card hidden" id="pagamento">
+    <h2>Pagamento via PIX / WhatsApp</h2>
+    <div class="qr">
+      <p>Escaneie o QR Code e realize o pagamento</p>
+      <img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=PIX-TEAMLK" />
+      <br />
+      <a class="btn" target="_blank" href="https://wa.me/5500000000000?text=Segue%20meu%20comprovante%20de%20pagamento">Enviar comprovante via WhatsApp</a>
+      <br /><br />
+      <button class="btn" onclick="gerarKey()">Já enviei o comprovante</button>
+    </div>
+  </div>  <!-- KEY -->  <div class="card hidden" id="key">
+    <h2>Sua Key de Acesso</h2>
+    <p>Guarde esta key para acessar a área de membros:</p>
+    <input id="keyGerada" readonly />
+    <button class="btn" onclick="mostrarLogin()">Entrar na área de membros</button>
+  </div>  <!-- LOGIN -->  <div class="card hidden" id="login">
+    <h2>Área de Membros</h2>
+    <p>Digite sua key:</p>
+    <input id="inputKey" placeholder="Digite sua key" />
+    <button class="btn" onclick="validarKey()">Entrar</button>
+  </div>  <!-- MEMBROS -->  <div class="card hidden" id="membros">
+    <h2>Sensibilidades Exclusivas – TEAMLK</h2><h3>Android – Leves & Pesadas</h3>
+<div class="sens-grid">
+  <script>
+    for(let i=1;i<=25;i++){
+      document.write(`<div class='sens'>Android ${i}<br>Geral: ${80+i}%<br>Mira Red Dot: ${70+i}%<br>2x Scope: ${60+i}%<br>4x Scope: ${50+i}%</div>`);
+    }
+  </script>
+</div>
+
+<br />
+<h3>iOS – Leves & Pesadas</h3>
+<div class="sens-grid">
+  <script>
+    for(let i=1;i<=25;i++){
+      document.write(`<div class='sens'>iOS ${i}<br>Geral: ${75+i}%<br>Mira Red Dot: ${65+i}%<br>2x Scope: ${55+i}%<br>4x Scope: ${45+i}%</div>`);
+    }
+  </script>
+</div>
+
+  </div></div><footer>
+  <p>© 2025 TEAMLK – Todos os direitos reservados</p>
+</footer><script>
+  let keyGlobal = "";
+
+  function mostrarPagamento(){
+    document.getElementById('pagamento').classList.remove('hidden');
+  }
+
+  function gerarKey(){
+    keyGlobal = 'TEAMLK-' + Math.random().toString(36).substr(2,8).toUpperCase();
+    document.getElementById('keyGerada').value = keyGlobal;
+    document.getElementById('key').classList.remove('hidden');
+  }
+
+  function mostrarLogin(){
+    document.getElementById('login').classList.remove('hidden');
+  }
+
+  function validarKey(){
+    const input = document.getElementById('inputKey').value;
+    if(input === keyGlobal){
+      document.getElementById('membros').classList.remove('hidden');
+      alert('Acesso liberado!');
+    } else {
+      alert('Key inválida');
+    }
+  }
+</script></body>
+</html>
